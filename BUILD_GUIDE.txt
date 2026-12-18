@@ -1,0 +1,51 @@
+WAYMARK - BUILD AND RUN GUIDE
+Works Without Signal
+
+PREREQUISITES
+- Flutter stable 3.32 or newer (Dart 3.8+): https://docs.flutter.dev/get-started/install
+- Android builds: Android Studio and Android SDK.
+- iOS builds: macOS, Xcode, and signing configured.
+- No API account or backend is needed; the app uses a built-in mock server.
+
+GET STARTED
+Open a terminal in the project folder and run:
+
+  flutter doctor
+  flutter pub get
+  flutter run
+
+Flutter will list connected devices. To run in a browser, use:
+
+  flutter run -d chrome
+
+BUILD RELEASES
+
+Android APK:
+  flutter build apk --release
+Output: build/app/outputs/flutter-apk/app-release.apk
+
+Android App Bundle (Google Play):
+  flutter build appbundle --release
+Output: build/app/outputs/bundle/release/app-release.aab
+
+Web:
+  flutter build web --release
+Output: build/web/
+
+iOS (macOS with Xcode):
+  flutter build ios --release
+
+CHECK THE PROJECT
+  dart format .
+  flutter analyze
+  flutter test
+
+OFFLINE AND SYNC DEMO
+Add a visit; it is saved on the device before synchronization. On the dashboard,
+turn on "Simulate API failures" to see failed uploads. Turn it off and choose
+"Retry sync" to sync again. To demonstrate offline capture, disable the device's
+network, add a visit, then restore the connection. Visits remain stored locally
+after a restart.
+
+The mock server is intended for demonstration. A production release needs a
+real server URL and backend configured in DioVisitRemoteDataSource.
